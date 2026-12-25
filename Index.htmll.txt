@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, Erica Luliana ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0f0405;
+      --bg-crimson: #2a070b;
+      --crimson-glow: #8b1120;
+      --red-bright: #c9182b;
+      --gold-soft: #f3d6a4;
+      --gold-glow: #ffae42;
+      --text-light: #fdf6f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at 30% 20%, #3d0a10 0%, var(--bg-crimson) 40%, var(--bg-deep) 100%);
+      color: var(--text-light);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.2rem;
+    }
+
+    /* Warm fireplace ambient glow */
+    .fireplace-glow {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 55vw;
+      height: 55vh;
+      background: radial-gradient(circle at 20% 80%, rgba(255, 115, 0, 0.28), rgba(201, 24, 43, 0.15) 45%, transparent 70%);
+      filter: blur(40px);
+      pointer-events: none;
+      z-index: 0;
+      animation: flicker 4s infinite ease-in-out alternate;
+    }
+
+    /* Tree ambient glow */
+    .tree-glow {
+      position: fixed;
+      top: 10%;
+      right: 5%;
+      width: 45vw;
+      height: 75vh;
+      background: radial-gradient(circle, rgba(201, 24, 43, 0.25), rgba(243, 214, 164, 0.12) 50%, transparent 75%);
+      filter: blur(50px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes flicker {
+      0% { opacity: 0.8; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.04); }
+      100% { opacity: 0.85; transform: scale(0.98); }
+    }
+
+    /* Floating fairy lights */
+    .fairy-lights {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: var(--gold-soft);
+      border-radius: 50%;
+      box-shadow: 0 0 10px 3px var(--gold-glow);
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    /* Main Romantic Card */
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      width: 100%;
+      background: linear-gradient(160deg, rgba(45, 9, 14, 0.88), rgba(20, 5, 7, 0.94));
+      border: 1px solid rgba(243, 214, 164, 0.28);
+      border-radius: 26px;
+      padding: 3rem 2.2rem;
+      text-align: center;
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.75),
+        0 0 40px rgba(201, 24, 43, 0.25),
+        inset 0 0 25px rgba(243, 214, 164, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Custom Tree Illustration & Photo Frame */
+    .visual-scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .crimson-bow {
+      font-size: 2rem;
+      color: var(--red-bright);
+      text-shadow: 0 0 15px rgba(201, 24, 43, 0.8);
+      margin-bottom: -8px;
+    }
+
+    .tree-svg {
+      width: 210px;
+      height: 260px;
+      filter: drop-shadow(0 0 18px rgba(201, 24, 43, 0.55));
+      animation: gentleSway 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes gentleSway {
+      0% { transform: rotate(-1.5deg); }
+      100% { transform: rotate(1.5deg); }
+    }
+
+    /* Optional photo frame if user adds image */
+    .photo-frame {
+      margin-top: 1rem;
+      padding: 8px;
+      border-radius: 16px;
+      border: 1px solid rgba(243, 214, 164, 0.35);
+      background: rgba(15, 4, 5, 0.6);
+      box-shadow: 0 0 25px rgba(255, 174, 66, 0.25);
+      display: none;
+    }
+
+    .photo-frame img {
+      max-width: 240px;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .her-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      color: var(--gold-soft);
+      text-shadow: 0 0 18px rgba(243, 214, 164, 0.45);
+      margin-bottom: 0.5rem;
+      line-height: 1.15;
+    }
+
+    .title-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #e5989b;
+      margin-bottom: 1.8rem;
+    }
+
+    .message-box {
+      border-top: 1px solid rgba(243, 214, 164, 0.2);
+      border-bottom: 1px solid rgba(243, 214, 164, 0.2);
+      padding: 2rem 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .message-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 3.2vw, 1.7rem);
+      line-height: 1.7;
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    .message-text span.highlight {
+      color: var(--gold-soft);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .signature {
+      margin-top: 1.5rem;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: #ff6b7a;
+      text-shadow: 0 0 12px rgba(201, 24, 43, 0.6);
+    }
+
+    /* Interactive Love Button */
+    .btn-love {
+      background: linear-gradient(135deg, #8b1120, #c9182b);
+      color: var(--gold-soft);
+      border: 1px solid rgba(243, 214, 164, 0.5);
+      padding: 0.9rem 2.2rem;
+      font-size: 1rem;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 1px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(201, 24, 43, 0.45);
+      transition: all 0.3s ease;
+    }
+
+    .btn-love:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(255, 174, 66, 0.45);
+      background: linear-gradient(135deg, #c9182b, #8b1120);
+    }
+
+    .heart-pop {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.5rem;
+      z-index: 99;
+      animation: floatUp 2.2s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-120px) scale(1.6); }
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      font-size: 0.78rem;
+      color: rgba(253, 246, 240, 0.45);
+      letter-spacing: 1px;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cozy Fireplace & Christmas Tree Red Glows -->
+  <div class="fireplace-glow"></div>
+  <div class="tree-glow"></div>
+
+  <!-- Twinkling Fairy Lights -->
+  <div class="fairy-lights" id="lights"></div>
+
+  <main class="card">
+    <div class="visual-scene">
+      <!-- Crimson Bow matching the top of your tree -->
+      <div class="crimson-bow">🎀</div>
+
+      <!-- Custom Crimson & Gold Christmas Tree SVG matching picture -->
+      <svg class="tree-svg" viewBox="0 0 200 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="redOrnament" cx="35%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ff6b7a"/>
+            <stop offset="50%" stop-color="#c9182b"/>
+            <stop offset="100%" stop-color="#4a060d"/>
+          </radialGradient>
+          <linearGradient id="treeGreen" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1b3b2b"/>
+            <stop offset="100%" stop-color="#0c1f16"/>
+          </linearGradient>
+        </defs>
+        <!-- Top burgundy foliage spray -->
+        <path d="M100 10 L85 45 L100 38 L115 45 Z" fill="#6b0f1a"/>
+        <path d="M100 8 L72 38 L100 32 L128 38 Z" fill="#8b1120" opacity="0.85"/>
+        <!-- Tree layers -->
+        <polygon points="100,42 60,115 140,115" fill="url(#treeGreen)"/>
+        <polygon points="100,85 48,165 152,165" fill="url(#treeGreen)"/>
+        <polygon points="100,135 34,220 166,220" fill="url(#treeGreen)"/>
+        <!-- Warm inner fairy lights glow -->
+        <circle cx="100" cy="105" r="22" fill="#ffae42" opacity="0.18"/>
+        <circle cx="95" cy="155" r="28" fill="#ffae42" opacity="0.16"/>
+        <circle cx="105" cy="195" r="32" fill="#c9182b" opacity="0.22"/>
+        <!-- Crimson Ornaments -->
+        <circle cx="92" cy="95" r="9" fill="url(#redOrnament)"/>
+        <circle cx="115" cy="108" r="8" fill="url(#redOrnament)"/>
+        <circle cx="76" cy="140" r="10" fill="url(#redOrnament)"/>
+        <circle cx="102" cy="146" r="11" fill="url(#redOrnament)"/>
+        <circle cx="126" cy="142" r="9" fill="url(#redOrnament)"/>
+        <circle cx="68" cy="192" r="11" fill="url(#redOrnament)"/>
+        <circle cx="100" cy="188" r="12" fill="url(#redOrnament)"/>
+        <circle cx="132" cy="196" r="10" fill="url(#redOrnament)"/>
+        <!-- Poinsettia red flowers -->
+        <circle cx="86" cy="165" r="7" fill="#e63946"/>
+        <circle cx="118" cy="172" r="7" fill="#e63946"/>
+        <!-- Golden fairy lights -->
+        <circle cx="84" cy="112" r="2.5" fill="#fff3d1"/>
+        <circle cx="110" cy="132" r="2.5" fill="#fff3d1"/>
+        <circle cx="94" cy="168" r="2.8" fill="#fff3d1"/>
+        <circle cx="120" cy="198" r="2.8" fill="#fff3d1"/>
+        <circle cx="82" cy="205" r="2.5" fill="#fff3d1"/>
+        <!-- Red gift boxes under tree -->
+        <rect x="65" y="220" width="26" height="20" rx="3" fill="#8b1120" stroke="#f3d6a4" stroke-width="1"/>
+        <rect x="108" y="218" width="28" height="22" rx="3" fill="#c9182b" stroke="#f3d6a4" stroke-width="1"/>
+        <rect x="88" y="222" width="24" height="18" rx="2" fill="#6b0f1a"/>
+      </svg>
+
+      <!-- Optional photo slot: save your picture as tree.jpg in same folder and it will show -->
+      <div class="photo-frame" id="photoFrame">
+        <img src="tree.jpg" alt="Our Christmas Tree" onerror="this.parentElement.style.display='none'" />
+      </div>
+    </div>
+
+    <h1 class="her-name">Erica Luliana Morais De Almeida</h1>
+    <div class="title-tag">Merry Christmas My Love ❤️</div>
+
+    <div class="message-box">
+      <p class="message-text">
+        <span class="highlight">Merry Christmas My Love,</span><br />
+        May the love of Christ fill your heart with peace, your life with joy, and your days with blessings this Christmas and always. I'm so grateful for you and I pray we always walk in God's love together. Have a Blessed Christmas, Luliana 😉💖
+      </p>
+      <div class="signature">Forever Yours ❤️</div>
+    </div>
+
+    <button class="btn-love" onclick="burstHearts(event)">
+      Send a Christmas Kiss 💋✨
+    </button>
+  </main>
+
+  <footer>Made with love & warm Christmas blessings</footer>
+
+  <script>
+    // Create twinkling fairy lights around screen
+    const lightsContainer = document.getElementById('lights');
+    for (let i = 0; i < 28; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'sparkle';
+      dot.style.left = Math.random() * 100 + 'vw';
+      dot.style.top = Math.random() * 100 + 'vh';
+      dot.style.animationDelay = (Math.random() * 3) + 's';
+      lightsContainer.appendChild(dot);
+    }
+
+    // Interactive floating hearts
+    function burstHearts(e) {
+      const emojis = ['❤️', '💖', '✨', '🎄', '💋', '🥰'];
+      for (let i = 0; i < 12; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart-pop';
+        heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        const rect = e.target.getBoundingClientRect();
+        heart.style.left = (rect.left + rect.width / 2 + (Math.random() * 120 - 60)) + 'px';
+        heart.style.top = (rect.top - 10) + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2200);
+      }
+    }
+  </script>
+</body>
+</html>
